@@ -1,0 +1,103 @@
+Military Asset Management System - Project Explanation
+
+1) Project Objective
+This project is a full-stack Military Asset Management System designed to help military teams manage assets across bases. It supports asset purchases, transfers between bases, and assignment/expenditure tracking with secure role-based access.
+
+2) Technologies Used
+Frontend:
+- React (with Vite)
+- React Router DOM
+- Axios
+- Font Awesome icons
+- Custom CSS (Poppins font from Google Fonts)
+
+Backend:
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose ODM
+- JWT (jsonwebtoken) for authentication
+- bcryptjs for password hashing
+- CORS and dotenv
+
+3) Architecture and Structure
+The backend follows MVC architecture:
+- Models: User, Asset, Transfer, Assignment
+- Controllers: authController, assetController, transferController, assignmentController
+- Routes: authRoutes, assetRoutes, transferRoutes, assignmentRoutes
+- Middleware: authMiddleware (JWT check), roleMiddleware (RBAC)
+
+Frontend structure includes:
+- Pages: Login, Dashboard, Purchases, Transfers, Assignments
+- Components: Navbar, ProtectedRoute
+- Context: AuthContext for global auth state
+- API layer: Axios instance with token interceptor
+
+4) Core Features Implemented
+Authentication:
+- User registration and login
+- JWT token generation and validation
+- Password hashing with bcryptjs
+
+Role-Based Access Control:
+- Admin: full access
+- Commander: asset viewing and management (as configured)
+- Logistics: transfers and assignments
+- Purchases / asset creation configured as Admin-only
+
+Asset Management:
+- Add new assets (purchases)
+- View all assets
+- Update and delete assets
+- Dashboard asset overview
+
+Transfers:
+- Create transfer between bases
+- Automatic source/destination quantity update
+- View transfer log
+- Delete transfer with rollback of quantities
+
+Assignments:
+- Create assignment/expenditure entries
+- Reduce asset quantities accordingly
+- View assignment/expenditure log
+
+Dashboard:
+- Total metrics (assets, transfers, assignments)
+- Filter by base and category
+- Net movement calculations
+- Modal popup for asset movement details
+
+UI/UX:
+- Improved modern UI across pages
+- Centered auth layout and enhanced login design
+- Collapsible test credentials panel
+- Font Awesome icons integrated across pages
+- Loading and error handling states
+
+5) Testing and Demo Data
+- Demo user seeding script created:
+  npm run seed:demo
+- Demo credentials:
+  Admin: admin@mil.local / Admin@123
+  Commander: commander@mil.local / Commander@123
+  Logistics: logistics@mil.local / Logistics@123
+
+6) Run Instructions
+Backend:
+- cd backend
+- npm install
+- npm run dev
+
+Frontend:
+- cd frontend
+- npm install
+- npm run dev
+
+7) Deployment Plan
+- Backend: Render
+- Frontend: Vercel
+- MongoDB: Atlas connection via environment variables
+
+8) Final Outcome
+This project delivers a complete MERN-based Military Asset Management System with secure authentication, role-based access control, clean modular structure, and operational workflows for purchases, transfers, and assignments.
